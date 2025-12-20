@@ -1,7 +1,7 @@
-package com.seamly71.ASTON_homework_sprint2;
+package com.seamly71.aston_homework;
 
-import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.io.File;
 
 import tools.jackson.core.type.TypeReference;
@@ -9,10 +9,10 @@ import tools.jackson.databind.ObjectMapper;
 
 public class Book {
 
-    public int id;
-    public String title;
-    public int year;
-    public int pages;
+    private int id;
+    private String title;
+    private int year;
+    private int pages;
 
     public Book() {}
 
@@ -22,16 +22,45 @@ public class Book {
             final int year,
             final int pages
     ) throws NullPointerException {
-        if (title == null) {
-            throw new NullPointerException(
-                    "Attempted to construct Book instance with null title"
-            );
-        }
-
         this.id = id;
-        this.title = title;
+        this.title = Objects.requireNonNull(
+                title,
+                "Attempted to construct Book instance with null title"
+        );
         this.year = year;
         this.pages = pages;
+    }
+
+    public void setId(final int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setTitle(final String title) {
+        this.title = title;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setYear(final int year) {
+        this.year = year;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setPages(final int pages) {
+        this.pages = pages;
+    }
+
+    public int getPages() {
+        return pages;
     }
 
     public String toString() {
@@ -46,22 +75,9 @@ public class Book {
         return this.id == book.id;
     }
 
-    public static HashMap<Integer, Book> mapByIds(final List<Book> bookList) {
-        if (bookList.equals(null)) {
-            throw new NullPointerException(
-                    "mapByIds does not accept null bookList."
-            );
-        }
+    public static class BookParser {
 
-        HashMap <Integer, Book> books = new HashMap <Integer, Book>();
-        for (Book book: bookList)
-            books.put(book.id, book);
-        return books;
-    }
-
-    static public class BookParser {
-
-        static public List<Book> readListJSON(final String JSONPath) {
+        public static List<Book> readListJSON(final String JSONPath) {
             ObjectMapper mapper = new ObjectMapper();
             return mapper.readValue(
                     new File(JSONPath),
